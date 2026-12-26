@@ -1,0 +1,82 @@
+:root {
+  /* Brand colours */
+  --color-black: #080808;
+  --color-charcoal: #1c1c1c;
+  --color-pink: #f5a3b7;
+  --color-off-white: #f5f5f0;
+  --color-white: #ffffff;
+  --color-grey: #a3a3a3;
+  --color-dark-grey: #595959;
+
+  /* Default dark theme */
+  --color-background: var(--color-black);
+  --color-surface: var(--color-charcoal);
+  --color-text: var(--color-off-white);
+  --color-text-secondary: var(--color-grey);
+  --color-primary: var(--color-pink);
+  --color-accent: var(--color-pink);
+  --color-border: #383838;
+  --color-button-background: var(--color-pink);
+  --color-button-text: var(--color-black);
+  --color-focus: var(--color-pink);
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-4xl: 96px;
+
+  /* Border radius */
+  --radius-sm: 0px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --container-max-width: 1440px;
+}
+
+[data-theme='light'] {
+  --color-background: var(--color-off-white);
+  --color-surface: var(--color-white);
+  --color-text: var(--color-black);
+  --color-text-secondary: var(--color-dark-grey);
+  --color-primary: var(--color-pink);
+  --color-accent: #963b59;
+  --color-border: #d6d6d6;
+  --color-button-background: var(--color-pink);
+  --color-button-text: var(--color-black);
+  --color-focus: #963b59;
+}
+
+:root {
+  /* Typography */
+  --font-heading: 'Inter', Arial, sans-serif;
+  --font-body: 'Inter', Arial, sans-serif;
+  --font-editorial: 'Playfair Display', Georgia, serif;
+
+  /* Font sizes */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 3rem;
+  --font-size-4xl: 4rem;
+
+  /* Responsive typography */
+  --font-size-hero: clamp(2.5rem, 8vw, 8rem);
+
+  /* Line heights */
+  --line-height-body: 1.6;
+  --line-height-heading: 1.1;
+
+  /* Letter spacing */
+  --letter-spacing-tight: -0.05em;
+  --letter-spacing-wide: 0.15em;
+}
