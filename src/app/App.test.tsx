@@ -5,6 +5,9 @@ import { Provider } from 'react-redux'
 import { expect, test } from 'vitest'
 import { routes } from './router'
 import { createAppStore } from './store'
+import { fetchProjects } from '../features/projects/projectsSlice'
+import projectData from '../../public/data/projects.json'
+import type { Project } from '../types/project'
 
 function renderRoute(path = '/') {
   const router = createMemoryRouter(routes, {
@@ -12,6 +15,8 @@ function renderRoute(path = '/') {
   })
 
   const store = createAppStore()
+
+  store.dispatch(fetchProjects.fulfilled(projectData as Project[], 'test-request', undefined))
 
   render(
     <Provider store={store}>
@@ -22,11 +27,11 @@ function renderRoute(path = '/') {
   return router
 }
 
-test('renders the homepage heading', () => {
+test('renders the homepage heading', async () => {
   renderRoute()
 
   expect(
-    screen.getByRole('heading', {
+    await screen.findByRole('heading', {
       name: 'Hailie Jade Formosa',
       level: 1,
     }),
@@ -36,11 +41,17 @@ test('renders the homepage heading', () => {
 test('renders the main navigation', () => {
   renderRoute()
 
-  expect(
-    screen.getByRole('navigation', {
-      name: 'Main navigation',
-    }),
-  ).toBeInTheDocument()
+  const navigation = screen.getByRole('navigation', {
+    name: 'Main navigation',
+  })
+
+  expect(within(navigation).getByRole('link', { name: 'Home' })).toBeInTheDocument()
+
+  expect(within(navigation).getByRole('link', { name: 'About' })).toBeInTheDocument()
+
+  expect(within(navigation).getByRole('link', { name: 'Projects' })).toBeInTheDocument()
+
+  expect(within(navigation).getByRole('link', { name: 'Contact' })).toBeInTheDocument()
 })
 
 test('navigates to the About page', async () => {
@@ -65,6 +76,7 @@ test('navigates to the About page', async () => {
   ).toBeInTheDocument()
 
   expect(router.state.location.pathname).toBe('/about')
+
   expect(aboutLink).toHaveAttribute('aria-current', 'page')
 })
 
@@ -116,7 +128,7 @@ test('navigates to the Contact page', async () => {
   expect(router.state.location.pathname).toBe('/contact')
 })
 
-test('renders a valid dynamic project page', async () => {
+test('renders a dynamic project detail page', async () => {
   renderRoute('/projects/fitcheck')
 
   expect(
@@ -129,7 +141,7 @@ test('renders a valid dynamic project page', async () => {
   expect(screen.getByText('ASP.NET Core MVC')).toBeInTheDocument()
 })
 
-test('renders a not found page for an invalid project', async () => {
+test('renders the not found page for an invalid project', async () => {
   renderRoute('/projects/invalid-project')
 
   expect(
@@ -140,7 +152,7 @@ test('renders a not found page for an invalid project', async () => {
   ).toBeInTheDocument()
 })
 
-test('renders a not found page for an unknown route', async () => {
+test('renders the not found page for an unknown route', async () => {
   renderRoute('/unknown-page')
 
   expect(

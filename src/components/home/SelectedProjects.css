@@ -5,19 +5,22 @@
 .selected-projects-meta {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  gap: var(--spacing-sm);
-  padding-top: var(--spacing-lg);
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) 0;
   border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
   color: var(--color-text-secondary);
   font-size: var(--font-size-xs);
+  font-weight: 500;
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
 }
 
 .selected-projects-title {
-  margin-top: var(--spacing-lg);
-  font-size: clamp(2.5rem, 5vw, 5rem);
+  margin-top: var(--spacing-xl);
+  font-size: clamp(2.5rem, 6vw, 5rem);
   font-weight: 900;
   letter-spacing: var(--letter-spacing-tight);
 }
@@ -41,26 +44,51 @@
   margin-top: var(--spacing-xl);
 }
 
+.selected-projects-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.selected-projects-feedback h3 {
+  color: var(--color-text);
+}
+
+.selected-projects-feedback button {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--color-button-background);
+  color: var(--color-button-text);
+  border: none;
+  font-weight: 600;
+}
+
+.selected-projects-feedback button:hover {
+  text-decoration: underline;
+}
+
 .selected-projects-footer {
   display: flex;
   justify-content: flex-end;
-  margin-top: var(--spacing-xl);
+  margin-top: var(--spacing-2xl);
   padding-top: var(--spacing-lg);
   border-top: 1px solid var(--color-border);
 }
 
-.selected-projects-link {
+.selected-projects-footer a {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-sm);
   color: var(--color-accent);
-  font-size: var(--font-size-sm);
   font-weight: 600;
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
 }
 
-.selected-projects-link:hover {
+.selected-projects-footer a:hover {
   text-decoration: underline;
 }
 

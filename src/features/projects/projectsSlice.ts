@@ -20,17 +20,31 @@ const initialState: ProjectsState = {
   error: null,
 }
 
-export const fetchProjects = createAsyncThunk<Project[]>('projects/fetchProjects', async () => {
-  const response = await fetch(`${import.meta.env.BASE_URL}data/projects.json`)
+export const fetchProjects = createAsyncThunk<
+  Project[],
+  void,
+  { state: { projects: ProjectsState } }
+>(
+  'projects/fetchProjects',
+  async () => {
+    const response = await fetch(`${import.meta.env.BASE_URL}data/projects.json`)
 
-  if (!response.ok) {
-    throw new Error('Unable to load projects.')
-  }
+    if (!response.ok) {
+      throw new Error('Unable to load projects.')
+    }
 
-  const projects: Project[] = await response.json()
+    const projects: Project[] = await response.json()
 
-  return projects
-})
+    return projects
+  },
+  {
+    condition: (_, { getState }) => {
+      const status = getState().projects.status
+
+      return status !== 'loading' && status !== 'succeeded'
+    },
+  },
+)
 
 const projectsSlice = createSlice({
   name: 'projects',
