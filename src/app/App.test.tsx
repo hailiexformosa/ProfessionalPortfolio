@@ -1,20 +1,28 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
+import { Provider } from 'react-redux'
 import { expect, test } from 'vitest'
 import { routes } from './router'
+import { createAppStore } from './store'
 
 function renderRoute(path = '/') {
   const router = createMemoryRouter(routes, {
     initialEntries: [path],
   })
 
-  render(<RouterProvider router={router} />)
+  const store = createAppStore()
+
+  render(
+    <Provider store={store}>
+      <RouterProvider router={router} />
+    </Provider>,
+  )
 
   return router
 }
 
-test('renders the portfolio heading', () => {
+test('renders the homepage heading', () => {
   renderRoute()
 
   expect(
@@ -57,7 +65,6 @@ test('navigates to the About page', async () => {
   ).toBeInTheDocument()
 
   expect(router.state.location.pathname).toBe('/about')
-
   expect(aboutLink).toHaveAttribute('aria-current', 'page')
 })
 
@@ -122,7 +129,7 @@ test('renders a valid dynamic project page', async () => {
   expect(screen.getByText('ASP.NET Core MVC')).toBeInTheDocument()
 })
 
-test('renders the not found page for an invalid project', async () => {
+test('renders a not found page for an invalid project', async () => {
   renderRoute('/projects/invalid-project')
 
   expect(
@@ -133,7 +140,7 @@ test('renders the not found page for an invalid project', async () => {
   ).toBeInTheDocument()
 })
 
-test('renders the not found page for an unknown URL', async () => {
+test('renders a not found page for an unknown route', async () => {
   renderRoute('/unknown-page')
 
   expect(

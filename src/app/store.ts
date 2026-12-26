@@ -2,15 +2,41 @@ import { configureStore } from '@reduxjs/toolkit'
 import themeReducer from '../features/theme/themeSlice'
 import projectsReducer from '../features/projects/projectsSlice'
 import contactReducer from '../features/contact/contactSlice'
+import type { ThemeMode } from '../features/theme/themeSlice'
 
-export const store = configureStore({
-  reducer: {
-    theme: themeReducer,
-    projects: projectsReducer,
-    contact: contactReducer,
-  },
-})
+function getSavedTheme(): ThemeMode {
+  try {
+    const savedTheme = localStorage.getItem('portfolio-theme')
 
-export type RootState = ReturnType<typeof store.getState>
+    return savedTheme === 'light' ? 'light' : 'dark'
+  } catch {
+    return 'dark'
+  }
+}
 
-export type AppDispatch = typeof store.dispatch
+export function createAppStore(mode: ThemeMode = 'dark') {
+  return configureStore({
+    reducer: {
+      theme: themeReducer,
+      projects: projectsReducer,
+      contact: contactReducer,
+    },
+
+    preloadedState: {
+      theme: {
+        mode,
+        layout: 'grid' as const,
+      },
+    },
+
+    devTools: import.meta.env.DEV,
+  })
+}
+
+export const store = createAppStore(getSavedTheme())
+
+export type AppStore = ReturnType<typeof createAppStore>
+
+export type RootState = ReturnType<AppStore['getState']>
+
+export type AppDispatch = AppStore['dispatch']
