@@ -1,0 +1,70 @@
+.error-boundary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+  min-height: 60vh;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: var(--spacing-2xl) var(--spacing-xl);
+}
+
+.error-boundary-label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.error-boundary-title {
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  font-weight: 900;
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.error-boundary-title span {
+  color: var(--color-accent);
+}
+
+.error-boundary-description {
+  max-width: 600px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+}
+
+.error-boundary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.error-boundary-button {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: none;
+  background-color: var(--color-button-background);
+  color: var(--color-button-text);
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+}
+
+.error-boundary-home {
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.error-boundary-button:hover,
+.error-boundary-home:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .error-boundary {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+}

@@ -1,9 +1,21 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { expect, test } from 'vitest'
-import App from './App'
+import { routes } from './router'
+
+function renderRoute(path = '/') {
+  const router = createMemoryRouter(routes, {
+    initialEntries: [path],
+  })
+
+  render(<RouterProvider router={router} />)
+
+  return router
+}
 
 test('renders the portfolio heading', () => {
-  render(<App />)
+  renderRoute()
 
   expect(
     screen.getByRole('heading', {
@@ -14,11 +26,120 @@ test('renders the portfolio heading', () => {
 })
 
 test('renders the main navigation', () => {
-  render(<App />)
+  renderRoute()
 
   expect(
     screen.getByRole('navigation', {
       name: 'Main navigation',
+    }),
+  ).toBeInTheDocument()
+})
+
+test('navigates to the About page', async () => {
+  const user = userEvent.setup()
+  const router = renderRoute()
+
+  const navigation = screen.getByRole('navigation', {
+    name: 'Main navigation',
+  })
+
+  const aboutLink = within(navigation).getByRole('link', {
+    name: 'About',
+  })
+
+  await user.click(aboutLink)
+
+  expect(
+    await screen.findByRole('heading', {
+      name: 'Behind the code.',
+      level: 1,
+    }),
+  ).toBeInTheDocument()
+
+  expect(router.state.location.pathname).toBe('/about')
+
+  expect(aboutLink).toHaveAttribute('aria-current', 'page')
+})
+
+test('navigates to the Projects page', async () => {
+  const user = userEvent.setup()
+  const router = renderRoute()
+
+  const navigation = screen.getByRole('navigation', {
+    name: 'Main navigation',
+  })
+
+  await user.click(
+    within(navigation).getByRole('link', {
+      name: 'Projects',
+    }),
+  )
+
+  expect(
+    await screen.findByRole('heading', {
+      name: 'My projects.',
+      level: 1,
+    }),
+  ).toBeInTheDocument()
+
+  expect(router.state.location.pathname).toBe('/projects')
+})
+
+test('navigates to the Contact page', async () => {
+  const user = userEvent.setup()
+  const router = renderRoute()
+
+  const navigation = screen.getByRole('navigation', {
+    name: 'Main navigation',
+  })
+
+  await user.click(
+    within(navigation).getByRole('link', {
+      name: 'Contact',
+    }),
+  )
+
+  expect(
+    await screen.findByRole('heading', {
+      name: 'Get in touch.',
+      level: 1,
+    }),
+  ).toBeInTheDocument()
+
+  expect(router.state.location.pathname).toBe('/contact')
+})
+
+test('renders a valid dynamic project page', async () => {
+  renderRoute('/projects/fitcheck')
+
+  expect(
+    await screen.findByRole('heading', {
+      name: 'FitCheck.',
+      level: 1,
+    }),
+  ).toBeInTheDocument()
+
+  expect(screen.getByText('ASP.NET Core MVC')).toBeInTheDocument()
+})
+
+test('renders the not found page for an invalid project', async () => {
+  renderRoute('/projects/invalid-project')
+
+  expect(
+    await screen.findByRole('heading', {
+      name: 'Lost in the code.',
+      level: 1,
+    }),
+  ).toBeInTheDocument()
+})
+
+test('renders the not found page for an unknown URL', async () => {
+  renderRoute('/unknown-page')
+
+  expect(
+    await screen.findByRole('heading', {
+      name: 'Lost in the code.',
+      level: 1,
     }),
   ).toBeInTheDocument()
 })
