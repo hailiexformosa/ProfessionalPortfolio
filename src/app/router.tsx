@@ -1,11 +1,8 @@
 import { createBrowserRouter } from 'react-router-dom'
 import MainLayout from '../components/layout/MainLayout'
 import HomePage from '../pages/HomePage'
-import AboutPage from '../pages/AboutPage'
-import ProjectsPage from '../pages/ProjectsPage'
-import ProjectDetailPage from '../pages/ProjectDetailPage'
-import ContactPage from '../pages/ContactPage'
 import NotFoundPage from '../pages/NotFoundPage'
+import { AboutPage, ProjectsPage, ProjectDetailPage, ContactPage } from './LazyPages'
 
 export const router = createBrowserRouter([
   {
