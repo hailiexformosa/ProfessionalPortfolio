@@ -1,4 +1,5 @@
 import Header from '../components/layout/Header'
+import Hero from '../components/home/Hero'
 import './App.css'
 
 function App() {
@@ -7,8 +8,7 @@ function App() {
       <Header />
 
       <main id="main-content" className="main-content">
-        <h1>Hailie Jade Formosa</h1>
-        <p>Where creativity meets technology.</p>
+        <Hero />
       </main>
     </>
   )

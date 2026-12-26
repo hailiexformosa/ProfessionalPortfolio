@@ -1,20 +1,11 @@
 .main-content {
   max-width: var(--container-max-width);
   margin: 0 auto;
-  padding: var(--spacing-3xl) var(--spacing-xl);
+  padding: var(--spacing-2xl) var(--spacing-xl);
 }
 
-.main-content h1 {
-  font-size: var(--font-size-hero);
-  font-weight: 900;
-  letter-spacing: var(--letter-spacing-tight);
-  text-transform: uppercase;
-}
-
-.main-content p {
-  margin-top: var(--spacing-md);
-  font-family: var(--font-editorial);
-  font-size: var(--font-size-xl);
-  font-style: italic;
-  color: var(--color-accent);
+@media (max-width: 768px) {
+  .main-content {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
 }
