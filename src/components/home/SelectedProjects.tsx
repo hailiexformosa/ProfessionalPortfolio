@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward'
 import ProjectCard from '../common/ProjectCard'
 import projectData from '../../data/projects.json'
@@ -28,10 +29,10 @@ function SelectedProjects() {
       </div>
 
       <div className="selected-projects-footer">
-        <a href="/projects" className="selected-projects-link">
+        <Link to="/projects" className="selected-projects-link">
           View all projects
           <ArrowOutwardIcon />
-        </a>
+        </Link>
       </div>
     </section>
   )

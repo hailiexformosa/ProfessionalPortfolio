@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward'
 import './Footer.css'
 
@@ -17,16 +18,16 @@ function Footer() {
 
         <p className="footer-tagline">Good ideas deserve to be brought to life.</p>
 
-        <a href="/contact" className="footer-contact-link">
+        <Link to="/contact" className="footer-contact-link">
           Get in touch
           <ArrowOutwardIcon />
-        </a>
+        </Link>
 
         <div className="footer-bottom">
           <div className="footer-brand">
-            <a href="/" className="footer-logo" aria-label="Hailie Jade Formosa — Home">
+            <Link to="/" className="footer-logo" aria-label="Hailie Jade Formosa — Home">
               HJF<span>.</span>
-            </a>
+            </Link>
 
             <p>Creative Computing Student — Malta</p>
           </div>

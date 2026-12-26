@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward'
 import type { Project } from '../../types/project'
 import './ProjectCard.css'
@@ -10,7 +11,7 @@ interface ProjectCardProps {
 function ProjectCard({ project, number }: ProjectCardProps) {
   return (
     <article className="project-card">
-      <a href={`/projects/${project.id}`} className="project-card-link">
+      <Link to={`/projects/${project.id}`} className="project-card-link">
         <div className="project-card-visual">
           {project.image ? (
             <img src={project.image} alt={`${project.title} project preview`} />
@@ -35,7 +36,7 @@ function ProjectCard({ project, number }: ProjectCardProps) {
 
           <span className="project-card-status">{project.status.replace('-', ' ')}</span>
         </div>
-      </a>
+      </Link>
     </article>
   )
 }

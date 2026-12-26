@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import MenuIcon from '@mui/icons-material/Menu'
 import CloseIcon from '@mui/icons-material/Close'
 import './Header.css'
@@ -9,9 +10,14 @@ function Header() {
   return (
     <header className="site-header">
       <div className="header-container">
-        <a className="header-logo" href="/" aria-label="Hailie Jade Formosa — Home">
+        <Link
+          className="header-logo"
+          to="/"
+          aria-label="Hailie Jade Formosa — Home"
+          onClick={() => setIsMenuOpen(false)}
+        >
           HJF<span>.</span>
-        </a>
+        </Link>
 
         <button
           type="button"
@@ -31,24 +37,27 @@ function Header() {
         >
           <ul className="header-links">
             <li>
-              <a href="/" onClick={() => setIsMenuOpen(false)}>
+              <NavLink to="/" end onClick={() => setIsMenuOpen(false)}>
                 Home
-              </a>
+              </NavLink>
             </li>
+
             <li>
-              <a href="/about" onClick={() => setIsMenuOpen(false)}>
+              <NavLink to="/about" onClick={() => setIsMenuOpen(false)}>
                 About
-              </a>
+              </NavLink>
             </li>
+
             <li>
-              <a href="/projects" onClick={() => setIsMenuOpen(false)}>
+              <NavLink to="/projects" onClick={() => setIsMenuOpen(false)}>
                 Projects
-              </a>
+              </NavLink>
             </li>
+
             <li>
-              <a href="/contact" onClick={() => setIsMenuOpen(false)}>
+              <NavLink to="/contact" onClick={() => setIsMenuOpen(false)}>
                 Contact
-              </a>
+              </NavLink>
             </li>
           </ul>
         </nav>
