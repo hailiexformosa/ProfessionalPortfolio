@@ -1,0 +1,62 @@
+[
+  {
+    "id": "fitcheck",
+    "title": "FitCheck",
+    "category": "Full Stack & AI",
+    "description": "An AI-powered fashion assistant that analyses outfits and provides personalised styling recommendations.",
+    "technologies": ["ASP.NET Core MVC", "C#", "SQL Server", "Cloudinary", "Codex CLI"],
+    "image": null,
+    "status": "in-development",
+    "featured": true
+  },
+  {
+    "id": "baristavr",
+    "title": "BaristaVR",
+    "category": "Virtual Reality",
+    "description": "An immersive virtual reality training simulation that guides users through the professional cappuccino preparation procedure.",
+    "technologies": ["Unity", "C#", "XR Interaction Toolkit", "OpenXR", "Blender"],
+    "image": null,
+    "status": "in-development",
+    "featured": true
+  },
+  {
+    "id": "monster-haven",
+    "title": "Monster Haven",
+    "category": "XR & Game Development",
+    "description": "A collaborative XR game featuring interactive farming, crop cultivation and monster feeding mechanics.",
+    "technologies": ["Unity", "C#", "XR Interaction Toolkit", "OpenXR"],
+    "image": null,
+    "status": "in-development",
+    "featured": true
+  },
+  {
+    "id": "freshtrack",
+    "title": "FreshTrack",
+    "category": "Computer Vision",
+    "description": "An image processing and computer vision project investigating food freshness through visual changes over time.",
+    "technologies": ["Python", "OpenCV", "NumPy", "Streamlit"],
+    "image": null,
+    "status": "in-development",
+    "featured": true
+  },
+  {
+    "id": "spendly",
+    "title": "Spendly",
+    "category": "React",
+    "description": "A personal expense tracking application designed to help users manage spending, budgets and financial habits.",
+    "technologies": ["React", "TypeScript", "Vite"],
+    "image": null,
+    "status": "planned",
+    "featured": false
+  },
+  {
+    "id": "studyflow",
+    "title": "StudyFlow",
+    "category": "React",
+    "description": "A student productivity application designed to organise assignments, deadlines, priorities and academic progress.",
+    "technologies": ["React", "TypeScript", "Vite"],
+    "image": null,
+    "status": "planned",
+    "featured": false
+  }
+]

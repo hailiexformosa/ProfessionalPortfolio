@@ -1,6 +1,7 @@
 import Header from '../components/layout/Header'
 import Hero from '../components/home/Hero'
 import HomeNavigation from '../components/home/HomeNavigation'
+import SelectedProjects from '../components/home/SelectedProjects'
 import './App.css'
 
 function App() {
@@ -11,6 +12,7 @@ function App() {
       <main id="main-content" className="main-content">
         <Hero />
         <HomeNavigation />
+        <SelectedProjects />
       </main>
     </>
   )
