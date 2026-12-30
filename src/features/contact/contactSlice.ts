@@ -8,21 +8,21 @@ export interface ContactFields {
   message: string
 }
 
-type SubmissionStatus = 'idle' | 'loading' | 'succeeded' | 'failed'
-
 interface ContactState {
   fields: ContactFields
-  status: SubmissionStatus
+  status: 'idle' | 'loading' | 'succeeded' | 'failed'
   error: string | null
 }
 
+const initialFields: ContactFields = {
+  name: '',
+  email: '',
+  subject: '',
+  message: '',
+}
+
 const initialState: ContactState = {
-  fields: {
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  },
+  fields: { ...initialFields },
   status: 'idle',
   error: null,
 }
@@ -30,23 +30,64 @@ const initialState: ContactState = {
 export const submitContactForm = createAsyncThunk<void, ContactFields>(
   'contact/submitContactForm',
   async (fields) => {
-    await new Promise<void>((resolve) => {
-      setTimeout(resolve, 1000)
-    })
+    const cleanedFields: ContactFields = {
+      name: fields.name.trim(),
+      email: fields.email.trim(),
+      subject: fields.subject.trim(),
+      message: fields.message.trim(),
+    }
 
     if (
-      !fields.name.trim() ||
-      !fields.email.trim() ||
-      !fields.subject.trim() ||
-      !fields.message.trim()
+      !cleanedFields.name ||
+      !cleanedFields.email ||
+      !cleanedFields.subject ||
+      !cleanedFields.message
     ) {
       throw new Error('Please complete all required fields.')
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-    if (!emailPattern.test(fields.email.trim())) {
+    if (!emailPattern.test(cleanedFields.email)) {
       throw new Error('Please enter a valid email address.')
+    }
+
+    if (
+      cleanedFields.name.length > 100 ||
+      cleanedFields.email.length > 254 ||
+      cleanedFields.subject.length > 150 ||
+      cleanedFields.message.length > 2000
+    ) {
+      throw new Error('One or more fields exceed the maximum length.')
+    }
+
+    const endpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT
+
+    if (!endpoint) {
+      throw new Error('The contact service is currently unavailable.')
+    }
+
+    let response: Response
+
+    try {
+      response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(cleanedFields),
+      })
+    } catch {
+      throw new Error('Unable to connect to the contact service. Please try again.')
+    }
+
+    if (response.status === 429) {
+      throw new Error('Too many requests. Please wait before trying again.')
+    }
+
+    if (!response.ok) {
+      throw new Error('Your message could not be sent. Please try again.')
     }
   },
 )
@@ -54,7 +95,6 @@ export const submitContactForm = createAsyncThunk<void, ContactFields>(
 const contactSlice = createSlice({
   name: 'contact',
   initialState,
-
   reducers: {
     updateField(
       state,
@@ -63,18 +103,17 @@ const contactSlice = createSlice({
         value: string
       }>,
     ) {
-      const { field, value } = action.payload
-
-      state.fields[field] = value
-
-      if (state.status !== 'loading') {
-        state.status = 'idle'
-        state.error = null
+      if (state.status === 'loading') {
+        return
       }
+
+      state.fields[action.payload.field] = action.payload.value
+      state.status = 'idle'
+      state.error = null
     },
 
     resetForm(state) {
-      state.fields = { ...initialState.fields }
+      state.fields = { ...initialFields }
       state.status = 'idle'
       state.error = null
     },
@@ -86,15 +125,14 @@ const contactSlice = createSlice({
         state.status = 'loading'
         state.error = null
       })
-
       .addCase(submitContactForm.fulfilled, (state) => {
         state.status = 'succeeded'
-        state.fields = { ...initialState.fields }
+        state.fields = { ...initialFields }
+        state.error = null
       })
-
       .addCase(submitContactForm.rejected, (state, action) => {
         state.status = 'failed'
-        state.error = action.error.message ?? 'Unable to submit the form.'
+        state.error = action.error.message ?? 'An unexpected error occurred.'
       })
   },
 })
