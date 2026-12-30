@@ -75,12 +75,60 @@
   },
   {
     "id": "studyflow",
-    "title": "StudyFlow",
+    "title": "StudyFlow OS",
     "category": "React",
-    "description": "A student productivity application designed to organise assignments, deadlines, priorities and academic progress.",
-    "technologies": ["React", "TypeScript", "Vite"],
-    "image": null,
-    "status": "planned",
-    "featured": false
+    "description": "A retro operating system-inspired academic productivity application that transforms assignment management into an interactive desktop experience. Featuring an animated startup screen, subject folders, an academic calendar, progress monitoring and a functional Recycle Bin, StudyFlow OS combines nostalgic interface design with modern front-end technologies to reimagine student organisation.",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "CSS",
+      "Local Storage",
+      "Session Storage",
+      "Lucide React",
+      "SVG"
+    ],
+    "image": "/images/projects/studyflow/StudyFlow_Home.png",
+    "status": "completed",
+    "featured": true,
+    "liveUrl": "https://studyflow-one-sandy.vercel.app/",
+    "githubUrl": "https://github.com/hailiexformosa/StudyFlow",
+    "gallery": [
+      {
+        "src": "/images/projects/studyflow/StudyFlow_Home.png",
+        "alt": "StudyFlow OS retro desktop with an assignment management window, application shortcuts and custom computer illustration",
+        "caption": "01 / Retro desktop and Assignment Manager"
+      },
+      {
+        "src": "/images/projects/studyflow/StudyFlow_Startup.png",
+        "alt": "StudyFlow OS animated startup screen with a retro computer icon and loading progress bar",
+        "caption": "02 / Animated system startup"
+      },
+      {
+        "src": "/images/projects/studyflow/StudyFlow_Subjects.png",
+        "alt": "Subject Explorer displaying academic subjects as interactive desktop folders",
+        "caption": "03 / Subject folder organisation"
+      },
+      {
+        "src": "/images/projects/studyflow/StudyFlow_Calendar.png",
+        "alt": "Interactive academic calendar displaying assignment deadlines and priority indicators",
+        "caption": "04 / Academic calendar and deadline tracking"
+      },
+      {
+        "src": "/images/projects/studyflow/StudyFlow_Progress.png",
+        "alt": "Progress.exe dashboard displaying assignment statistics and academic completion percentages",
+        "caption": "05 / Academic progress monitoring"
+      },
+      {
+        "src": "/images/projects/studyflow/StudyFlow_RecycleBin.png",
+        "alt": "Retro Recycle Bin interface displaying deleted assignment files and restoration controls",
+        "caption": "06 / Interactive Recycle Bin"
+      },
+      {
+        "src": "/images/projects/studyflow/StudyFlow_Mobile.png",
+        "alt": "Responsive StudyFlow OS mobile interface with centred application shortcuts, retro branding and Assignment Manager",
+        "caption": "07 / Responsive mobile experience"
+      }
+    ]
   }
 ]

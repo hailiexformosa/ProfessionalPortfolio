@@ -10,12 +10,17 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background-color: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .project-card-visual img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
 }
 
 .project-card-placeholder {

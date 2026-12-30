@@ -49,7 +49,7 @@ test('filters projects by category', async () => {
 
   expect(screen.getByRole('heading', { name: 'Spendly' })).toBeInTheDocument()
 
-  expect(screen.getByRole('heading', { name: 'StudyFlow' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'StudyFlow OS' })).toBeInTheDocument()
 
   expect(screen.getAllByRole('article')).toHaveLength(2)
 
