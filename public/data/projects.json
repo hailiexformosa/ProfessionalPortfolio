@@ -43,11 +43,35 @@
     "id": "spendly",
     "title": "Spendly",
     "category": "React",
-    "description": "A personal expense tracking application designed to help users manage spending, budgets and financial habits.",
-    "technologies": ["React", "TypeScript", "Vite"],
-    "image": null,
-    "status": "planned",
-    "featured": false
+    "description": "A receipt-inspired personal finance application that transforms expense tracking into a distinctive editorial experience. Featuring animated receipts, handwritten-style budget notes and barcode spending visualisations, Spendly reimagines the conventional financial dashboard through a creative and interactive interface.",
+    "technologies": ["React", "TypeScript", "Vite", "CSS", "Local Storage", "Lucide React"],
+    "image": "/images/projects/spendly/Spendly_Home.png",
+    "status": "completed",
+    "featured": true,
+    "liveUrl": "https://spendly-smoky-kappa.vercel.app/",
+    "githubUrl": "https://github.com/hailiexformosa/Spendly",
+    "gallery": [
+      {
+        "src": "/images/projects/spendly/Spendly_Dashboard.png",
+        "alt": "Spendly financial dashboard showing the monthly balance, budget note and spending receipt",
+        "caption": "01 / Receipt-inspired financial dashboard"
+      },
+      {
+        "src": "/images/projects/spendly/Spendly_SpendingBreakdown.png",
+        "alt": "Spending categories displayed using barcode-inspired horizontal bars",
+        "caption": "02 / Creative spending visualisation"
+      },
+      {
+        "src": "/images/projects/spendly/Spendly_Mobile1.png",
+        "alt": "Spendly interface displayed in a mobile viewport",
+        "caption": "03 / Responsive mobile experience"
+      },
+      {
+        "src": "/images/projects/spendly/Spendly_Mobile2.png",
+        "alt": "Additional view of the responsive Spendly mobile interface",
+        "caption": "04 / Mobile interface details"
+      }
+    ]
   },
   {
     "id": "studyflow",

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import { useAppDispatch, useAppSelector } from '../app/hooks'
 import { fetchProjects, setSelectedProject } from '../features/projects/projectsSlice'
+import { ProjectShowcase } from '../features/projects/ProjectShowcase'
 import PageLoader from '../components/common/PageLoader'
 import NotFoundPage from './NotFoundPage'
 import '../styles/pages.css'
@@ -109,6 +110,8 @@ function ProjectDetailPage() {
           </ul>
         </div>
       </div>
+
+      <ProjectShowcase project={project} />
     </section>
   )
 }
