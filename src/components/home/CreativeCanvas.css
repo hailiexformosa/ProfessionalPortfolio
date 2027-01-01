@@ -1,0 +1,204 @@
+.creative-canvas {
+  --cursor-x: 50%;
+  --cursor-y: 50%;
+  --canvas-pink: #f5a3b7;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  background-color: #080808;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.creative-canvas .hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.canvas-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle 160px at var(--cursor-x) var(--cursor-y),
+    rgb(245 163 183 / 24%),
+    rgb(245 163 183 / 7%) 45%,
+    transparent 100%
+  );
+
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+
+.creative-canvas:hover .canvas-glow {
+  opacity: 1;
+}
+
+.canvas-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.code-particle {
+  position: absolute;
+  display: block;
+  width: max-content;
+  max-width: 90%;
+  padding: 5px 9px;
+
+  color: var(--canvas-pink);
+  background-color: rgb(8 8 8 / 78%);
+  border: 1px solid rgb(245 163 183 / 20%);
+
+  font-family: 'Courier New', monospace;
+  font-size: clamp(0.65rem, 1.1vw, 0.9rem);
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+
+  text-shadow: 0 0 10px rgb(245 163 183 / 40%);
+
+  animation: code-float 1.8s ease-out forwards;
+}
+
+.canvas-label {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+
+  background-color: rgb(8 8 8 / 85%);
+  border: 1px solid rgb(245 163 183 / 35%);
+  color: var(--canvas-pink);
+
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.canvas-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--canvas-pink);
+  box-shadow: 0 0 8px var(--canvas-pink);
+}
+
+.canvas-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 3;
+
+  padding: 8px 12px;
+  background-color: rgb(8 8 8 / 85%);
+  color: #f5f5f0;
+
+  font-family: 'Courier New', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.creative-canvas:hover .canvas-hint {
+  opacity: 0.45;
+}
+
+.canvas-mobile-hint {
+  display: none;
+}
+
+@keyframes code-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 5px) scale(0.95);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -5px) scale(1);
+  }
+
+  65% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -65px) scale(0.98);
+  }
+}
+
+@media (max-width: 768px) {
+  .canvas-label {
+    top: 8px;
+    right: 8px;
+    padding: 6px 8px;
+    font-size: 0.55rem;
+  }
+
+  .canvas-hint {
+    bottom: 8px;
+    left: 8px;
+    padding: 6px 8px;
+    font-size: 0.6rem;
+  }
+}
+
+@media (hover: none) {
+  .creative-canvas {
+    cursor: default;
+  }
+
+  .canvas-desktop-hint {
+    display: none;
+  }
+
+  .canvas-mobile-hint {
+    display: inline;
+  }
+
+  .canvas-glow,
+  .creative-canvas:hover .canvas-glow {
+    opacity: 0;
+  }
+
+  .creative-canvas:hover .canvas-hint {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creative-canvas {
+    cursor: default;
+  }
+
+  .canvas-glow,
+  .canvas-particles,
+  .canvas-label,
+  .canvas-hint {
+    display: none;
+  }
+
+  .code-particle {
+    animation: none;
+  }
+}

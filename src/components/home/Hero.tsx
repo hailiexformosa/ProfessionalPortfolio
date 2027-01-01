@@ -1,4 +1,5 @@
 import heroImage from '../../assets/images/hero-coding.png'
+import CreativeCanvas from './CreativeCanvas'
 import './Hero.css'
 
 function Hero() {
@@ -15,8 +16,7 @@ function Hero() {
 
       <p className="hero-tagline">Where creativity meets technology.</p>
 
-      <img
-        className="hero-image"
+      <CreativeCanvas
         src={heroImage}
         alt="Black-and-white close-up of hands typing on an illuminated keyboard beside a programming screen"
       />

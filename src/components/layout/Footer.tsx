@@ -29,7 +29,7 @@ function Footer() {
               HJF<span>.</span>
             </Link>
 
-            <p>Creative Computing Student — Malta</p>
+            <p>Creative Computing Student</p>
           </div>
 
           <p className="footer-copyright">© {currentYear} Hailie Jade Formosa</p>
