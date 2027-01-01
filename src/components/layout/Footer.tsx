@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward'
+import { ArrowUpRight } from 'lucide-react'
 import './Footer.css'
 
 function Footer() {
@@ -20,7 +20,7 @@ function Footer() {
 
         <Link to="/contact" className="footer-contact-link">
           Get in touch
-          <ArrowOutwardIcon />
+          <ArrowUpRight aria-hidden="true" />
         </Link>
 
         <div className="footer-bottom">

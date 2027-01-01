@@ -1,4 +1,4 @@
-import heroImage from '../../assets/images/hero-coding.png'
+import heroImage from '../../assets/images/hero-coding.webp'
 import CreativeCanvas from './CreativeCanvas'
 import './Hero.css'
 

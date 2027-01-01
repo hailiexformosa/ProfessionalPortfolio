@@ -107,7 +107,15 @@ function CreativeCanvas({ src, alt }: CreativeCanvasProps) {
       onPointerMove={handlePointerMove}
       onPointerDown={handlePointerDown}
     >
-      <img className="hero-image" src={src} alt={alt} />
+      <img
+        className="hero-image"
+        src={src}
+        alt={alt}
+        width="1914"
+        height="822"
+        fetchPriority="high"
+        decoding="async"
+      />
 
       <div className="canvas-glow" aria-hidden="true" />
 

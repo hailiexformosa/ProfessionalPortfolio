@@ -1,5 +1,4 @@
-import GridViewOutlinedIcon from '@mui/icons-material/GridViewOutlined'
-import ViewListOutlinedIcon from '@mui/icons-material/ViewListOutlined'
+import { Grid2X2, List } from 'lucide-react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { setLayout } from './themeSlice'
 import './LayoutToggle.css'
@@ -19,7 +18,7 @@ function LayoutToggle() {
         title="Grid view"
         onClick={() => dispatch(setLayout('grid'))}
       >
-        <GridViewOutlinedIcon aria-hidden="true" />
+        <Grid2X2 aria-hidden="true" />
       </button>
 
       <button
@@ -30,7 +29,7 @@ function LayoutToggle() {
         title="List view"
         onClick={() => dispatch(setLayout('list'))}
       >
-        <ViewListOutlinedIcon aria-hidden="true" />
+        <List aria-hidden="true" />
       </button>
     </div>
   )

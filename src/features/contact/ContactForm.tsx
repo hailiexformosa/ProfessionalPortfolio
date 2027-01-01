@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward'
+import { ArrowUpRight } from 'lucide-react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { updateField, submitContactForm } from './contactSlice'
 import type { ContactFields } from './contactSlice'
@@ -146,7 +146,7 @@ function ContactForm() {
         {isSubmitting ? (
           <span className="contact-submit-spinner" aria-hidden="true" />
         ) : (
-          <ArrowOutwardIcon aria-hidden="true" />
+          <ArrowUpRight aria-hidden="true" />
         )}
       </button>
 

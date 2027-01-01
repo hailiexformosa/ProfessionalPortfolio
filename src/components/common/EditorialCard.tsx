@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward'
+import { ArrowUpRight } from 'lucide-react'
 import './EditorialCard.css'
 
 interface EditorialCardProps {
@@ -19,7 +19,7 @@ function EditorialCard({ number, label, title, href, variant }: EditorialCardPro
 
       <h2 className="editorial-card-title">{title}</h2>
 
-      <ArrowOutwardIcon className="editorial-card-icon" />
+      <ArrowUpRight className="editorial-card-icon" aria-hidden="true" />
     </Link>
   )
 }

@@ -1,20 +1,30 @@
 import { Link } from 'react-router-dom'
-import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward'
+import { ArrowUpRight } from 'lucide-react'
 import type { Project } from '../../types/project'
 import './ProjectCard.css'
 
 interface ProjectCardProps {
   project: Project
   number: number
+  headingLevel?: 2 | 3
 }
 
-function ProjectCard({ project, number }: ProjectCardProps) {
+function ProjectCard({ project, number, headingLevel = 3 }: ProjectCardProps) {
+  const Heading = `h${headingLevel}` as const
+
   return (
     <article className="project-card">
       <Link to={`/projects/${project.id}`} className="project-card-link">
         <div className="project-card-visual">
           {project.image ? (
-            <img src={project.image} alt={`${project.title} project preview`} />
+            <img
+              src={project.image}
+              alt={`${project.title} project preview`}
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="675"
+            />
           ) : (
             <div className="project-card-placeholder">
               <span>{project.title}.</span>
@@ -28,8 +38,8 @@ function ProjectCard({ project, number }: ProjectCardProps) {
           </span>
 
           <div className="project-card-heading">
-            <h3>{project.title}</h3>
-            <ArrowOutwardIcon />
+            <Heading>{project.title}</Heading>
+            <ArrowUpRight aria-hidden="true" />
           </div>
 
           <p className="project-card-description">{project.description}</p>

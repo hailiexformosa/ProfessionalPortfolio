@@ -6,6 +6,7 @@
   position: relative;
   isolation: isolate;
   width: 100%;
+  aspect-ratio: 1914 / 822;
   overflow: hidden;
   background-color: #080808;
   cursor: crosshair;

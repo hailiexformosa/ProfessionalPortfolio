@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward'
+import { ArrowUpRight } from 'lucide-react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { fetchProjects } from '../../features/projects/projectsSlice'
 import ProjectCard from '../common/ProjectCard'
@@ -10,9 +10,7 @@ function SelectedProjects() {
   const dispatch = useAppDispatch()
 
   const projects = useAppSelector((state) => state.projects.items)
-
   const status = useAppSelector((state) => state.projects.status)
-
   const error = useAppSelector((state) => state.projects.error)
 
   const featuredProjects = projects.filter((project) => project.featured)
@@ -21,7 +19,7 @@ function SelectedProjects() {
     <section className="selected-projects" aria-labelledby="selected-projects-heading">
       <div className="selected-projects-meta">
         <span>03 / Selected Work</span>
-        <span>2026 — 2027</span>
+        <span>2026 - 2027</span>
       </div>
 
       <h2 id="selected-projects-heading" className="selected-projects-title">
@@ -57,7 +55,7 @@ function SelectedProjects() {
       <div className="selected-projects-footer">
         <Link to="/projects">
           View all projects
-          <ArrowOutwardIcon aria-hidden="true" />
+          <ArrowUpRight aria-hidden="true" />
         </Link>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward'
+import { ArrowUpRight } from 'lucide-react'
 import type { Project } from '../../types/project'
 import './ProjectShowcase.css'
 
@@ -39,7 +39,7 @@ export function ProjectShowcase({ project }: ProjectShowcaseProps) {
               aria-label={`Visit ${project.title} live website (opens in a new tab)`}
             >
               Explore live website
-              <ArrowOutwardIcon aria-hidden="true" />
+              <ArrowUpRight aria-hidden="true" />
             </a>
           )}
 
@@ -52,7 +52,7 @@ export function ProjectShowcase({ project }: ProjectShowcaseProps) {
               aria-label={`View ${project.title} GitHub repository (opens in a new tab)`}
             >
               View source code
-              <ArrowOutwardIcon aria-hidden="true" />
+              <ArrowUpRight aria-hidden="true" />
             </a>
           )}
         </div>
@@ -63,7 +63,14 @@ export function ProjectShowcase({ project }: ProjectShowcaseProps) {
           {gallery.map((image, index) => (
             <figure key={image.src} className="project-showcase-figure">
               <div className="project-showcase-image">
-                <img src={image.src} alt={image.alt} />
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  loading="lazy"
+                  decoding="async"
+                  width="1200"
+                  height="675"
+                />
               </div>
 
               <figcaption>

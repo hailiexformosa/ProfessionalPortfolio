@@ -1,5 +1,4 @@
-import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined'
-import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined'
+import { Sun, Moon } from 'lucide-react'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { toggleTheme } from '../../features/theme/themeSlice'
 import './ThemeToggle.css'
@@ -18,11 +17,7 @@ function ThemeToggle() {
       title={label}
       onClick={() => dispatch(toggleTheme())}
     >
-      {mode === 'dark' ? (
-        <LightModeOutlinedIcon aria-hidden="true" />
-      ) : (
-        <DarkModeOutlinedIcon aria-hidden="true" />
-      )}
+      {mode === 'dark' ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
     </button>
   )
 }

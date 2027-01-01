@@ -11,13 +11,9 @@ function ProjectsPage() {
   const dispatch = useAppDispatch()
 
   const projects = useAppSelector((state) => state.projects.items)
-
   const status = useAppSelector((state) => state.projects.status)
-
   const error = useAppSelector((state) => state.projects.error)
-
   const selectedCategory = useAppSelector((state) => state.projects.categoryFilter)
-
   const layout = useAppSelector((state) => state.theme.layout)
 
   const categories = ['All', ...new Set(projects.map((project) => project.category))]
@@ -46,9 +42,7 @@ function ProjectsPage() {
       ) : status === 'failed' ? (
         <div className="projects-feedback" role="alert">
           <h2>Unable to load projects.</h2>
-
           <p>{error}</p>
-
           <button
             type="button"
             className="projects-retry"
@@ -60,19 +54,17 @@ function ProjectsPage() {
       ) : projects.length === 0 ? (
         <div className="projects-feedback" role="status">
           <h2>No projects available.</h2>
-
           <p>Please check back later.</p>
         </div>
       ) : (
         <>
           <div className="projects-toolbar">
             <ProjectFilters categories={categories} />
-
             <LayoutToggle />
           </div>
 
           <div className="projects-gallery-meta">
-            <span>Selected portfolio / 2026 — 2027</span>
+            <span>Selected portfolio / 2026 - 2027</span>
 
             <span role="status" aria-live="polite">
               Showing {filteredProjects.length} of {projects.length} projects
@@ -82,9 +74,7 @@ function ProjectsPage() {
           {filteredProjects.length === 0 ? (
             <div className="projects-feedback">
               <h2>No matching projects.</h2>
-
               <p>Try selecting a different category.</p>
-
               <button
                 type="button"
                 className="projects-retry"
@@ -96,7 +86,12 @@ function ProjectsPage() {
           ) : (
             <div className={`projects-gallery projects-gallery--${layout}`}>
               {filteredProjects.map((project, index) => (
-                <ProjectCard key={project.id} project={project} number={index + 1} />
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  number={index + 1}
+                  headingLevel={2}
+                />
               ))}
             </div>
           )}

@@ -1,33 +1,33 @@
-[
+﻿[
   {
     "id": "spendly",
     "title": "Spendly",
     "category": "React",
     "description": "A receipt-inspired personal finance application that transforms expense tracking into a distinctive editorial experience. Featuring animated receipts, handwritten-style budget notes and barcode spending visualisations, Spendly reimagines the conventional financial dashboard through a creative and interactive interface.",
     "technologies": ["React", "TypeScript", "Vite", "CSS", "Local Storage", "Lucide React"],
-    "image": "/images/projects/spendly/Spendly_Home.png",
+    "image": "/images/projects/spendly/Spendly_Home.webp",
     "status": "completed",
     "featured": true,
     "liveUrl": "https://spendly-smoky-kappa.vercel.app/",
     "githubUrl": "https://github.com/hailiexformosa/Spendly",
     "gallery": [
       {
-        "src": "/images/projects/spendly/Spendly_Dashboard.png",
+        "src": "/images/projects/spendly/Spendly_Dashboard.webp",
         "alt": "Spendly financial dashboard showing the monthly balance, budget note and spending receipt",
         "caption": "01 / Receipt-inspired financial dashboard"
       },
       {
-        "src": "/images/projects/spendly/Spendly_SpendingBreakdown.png",
+        "src": "/images/projects/spendly/Spendly_SpendingBreakdown.webp",
         "alt": "Spending categories displayed using barcode-inspired horizontal bars",
         "caption": "02 / Creative spending visualisation"
       },
       {
-        "src": "/images/projects/spendly/Spendly_Mobile1.png",
+        "src": "/images/projects/spendly/Spendly_Mobile1.webp",
         "alt": "Spendly interface displayed in a mobile viewport",
         "caption": "03 / Responsive mobile experience"
       },
       {
-        "src": "/images/projects/spendly/Spendly_Mobile2.png",
+        "src": "/images/projects/spendly/Spendly_Mobile2.webp",
         "alt": "Additional view of the responsive Spendly mobile interface",
         "caption": "04 / Mobile interface details"
       }
@@ -48,44 +48,44 @@
       "Lucide React",
       "SVG"
     ],
-    "image": "/images/projects/studyflow/StudyFlow_Home.png",
+    "image": "/images/projects/studyflow/StudyFlow_Home.webp",
     "status": "completed",
     "featured": true,
     "liveUrl": "https://studyflow-one-sandy.vercel.app/",
     "githubUrl": "https://github.com/hailiexformosa/StudyFlow",
     "gallery": [
       {
-        "src": "/images/projects/studyflow/StudyFlow_Home.png",
+        "src": "/images/projects/studyflow/StudyFlow_Home.webp",
         "alt": "StudyFlow OS retro desktop with an assignment management window, application shortcuts and custom computer illustration",
         "caption": "01 / Retro desktop and Assignment Manager"
       },
       {
-        "src": "/images/projects/studyflow/StudyFlow_Startup.png",
+        "src": "/images/projects/studyflow/StudyFlow_Startup.webp",
         "alt": "StudyFlow OS animated startup screen with a retro computer icon and loading progress bar",
         "caption": "02 / Animated system startup"
       },
       {
-        "src": "/images/projects/studyflow/StudyFlow_Subjects.png",
+        "src": "/images/projects/studyflow/StudyFlow_Subjects.webp",
         "alt": "Subject Explorer displaying academic subjects as interactive desktop folders",
         "caption": "03 / Subject folder organisation"
       },
       {
-        "src": "/images/projects/studyflow/StudyFlow_Calendar.png",
+        "src": "/images/projects/studyflow/StudyFlow_Calendar.webp",
         "alt": "Interactive academic calendar displaying assignment deadlines and priority indicators",
         "caption": "04 / Academic calendar and deadline tracking"
       },
       {
-        "src": "/images/projects/studyflow/StudyFlow_Progress.png",
+        "src": "/images/projects/studyflow/StudyFlow_Progress.webp",
         "alt": "Progress.exe dashboard displaying assignment statistics and academic completion percentages",
         "caption": "05 / Academic progress monitoring"
       },
       {
-        "src": "/images/projects/studyflow/StudyFlow_RecycleBin.png",
+        "src": "/images/projects/studyflow/StudyFlow_RecycleBin.webp",
         "alt": "Retro Recycle Bin interface displaying deleted assignment files and restoration controls",
         "caption": "06 / Interactive Recycle Bin"
       },
       {
-        "src": "/images/projects/studyflow/StudyFlow_Mobile.png",
+        "src": "/images/projects/studyflow/StudyFlow_Mobile.webp",
         "alt": "Responsive StudyFlow OS mobile interface with centred application shortcuts, retro branding and Assignment Manager",
         "caption": "07 / Responsive mobile experience"
       }

@@ -61,6 +61,7 @@
   gap: var(--spacing-md);
 }
 
+.project-card-heading h2,
 .project-card-heading h3 {
   font-size: var(--font-size-xl);
   font-weight: 700;
