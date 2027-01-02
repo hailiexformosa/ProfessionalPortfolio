@@ -8,7 +8,7 @@
     "image": "/images/projects/spendly/Spendly_Home.webp",
     "status": "completed",
     "featured": true,
-    "liveUrl": "https://spendly-smoky-kappa.vercel.app/",
+    "liveUrl": "https://hjf-spendly.vercel.app/",
     "githubUrl": "https://github.com/hailiexformosa/Spendly",
     "gallery": [
       {
@@ -51,7 +51,7 @@
     "image": "/images/projects/studyflow/StudyFlow_Home.webp",
     "status": "completed",
     "featured": true,
-    "liveUrl": "https://studyflow-one-sandy.vercel.app/",
+    "liveUrl": "https://hjf-studyflow.vercel.app/",
     "githubUrl": "https://github.com/hailiexformosa/StudyFlow",
     "gallery": [
       {
