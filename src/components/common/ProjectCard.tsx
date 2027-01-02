@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import type { Project } from '../../types/project'
@@ -51,4 +52,4 @@ function ProjectCard({ project, number, headingLevel = 3 }: ProjectCardProps) {
   )
 }
 
-export default ProjectCard
+export default memo(ProjectCard)
